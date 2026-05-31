@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🚀 速过英语 · 400词实用词库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+            background: linear-gradient(145deg, #e8ecf2 0%, #f4f6fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #1a1d28;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .container {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+        }
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        .app-subtitle {
+            font-size: 0.85rem;
+            color: #5a5f72;
+            letter-spacing: 0.03em;
+            font-weight: 500;
+            text-align: center;
+            margin-top: -8px;
+        }
+        .category-tabs {
+            display: flex;
+            width: 100%;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+        .cat-btn {
+            flex: 1;
+            padding: 12px 4px;
+            border: none;
+            background: transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 650;
+            color: #4a4f63;
+            transition: all 0.25s;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+            font-family: inherit;
+        }
+        .cat-btn.active {
+            background: #4361ee;
+            color: white;
+            box-shadow: 0 6px 16px rgba(67, 97, 238, 0.35);
+            transform: scale(1.03);
+            font-weight: 700;
+        }
+        .card-wrapper {
+            width: 100%;
+            perspective: 800px;
+        }
+        .word-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 36px 28px;
+            box-shadow: 0 20px 40px rgba(67, 97, 238, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeSlideIn 0.35s ease;
+        }
+        .word-card:active {
+            transform: scale(0.97);
+            box-shadow: 0 12px 28px rgba(67, 97, 238, 0.2);
+        }
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0.4;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .word-en {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            line-height: 1.2;
+            word-break: break-word;
+            margin-bottom: 8px;
+        }
+        .word-pos {
+            display: inline-block;
+            background: #eef1ff;
+            color: #4361ee;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+        .word-zh {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.3;
+        }
+        .word-phonetic {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 6px;
+        }
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5a5f72;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .progress-text {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 6px 16px;
+            border-radius: 18px;
+        }
+        .hint-text {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 6px 16px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .volume-warning {
+            color: #b45309;
+            background: #fff3e0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-align: center;
+        }
+        @media (max-width: 480px) {
+            .word-en {
+                font-size: 2.4rem;
+            }
+            .word-zh {
+                font-size: 1.3rem;
+            }
+            .word-card {
+                padding: 28px 20px;
+                min-height: 220px;
+            }
+            .cat-btn {
+                font-size: 0.72rem;
+                padding: 10px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <div class="app-title">⚡ 速过英语</div>
+            <div class="app-subtitle">400词实用词库 · 按空格/点击 · 自动朗读</div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs">
+            <button class="cat-btn active" data-cat="basic">🔤 基础词 100</button>
+            <button class="cat-btn" data-cat="cet4">📘 四级 100</button>
+            <button class="cat-btn" data-cat="cet6">📗 六级 100</button>
+            <button class="cat-btn" data-cat="ielts">🌍 雅思 100</button>
+        </div>
+
+        <div class="card-wrapper" id="cardWrapper">
+            <div class="word-card" id="wordCard">
+                <div class="word-en" id="wordEn">apple</div>
+                <span class="word-pos" id="wordPos">n.</span>
+                <div class="word-zh" id="wordZh">苹果</div>
+                <div class="word-phonetic" id="wordPhonetic" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div class="info-bar" id="infoBar">
+            <span class="progress-text" id="progressText">1 / 100</span>
+            <span class="hint-text" id="hintBox">
+                <span>👆</span> <span id="hintMessage">点击卡片或按空格开始</span>
+            </span>
+            <span class="volume-warning" id="volumeWarning">🔇 未听到声音？请检查音量</span>
+        </div>
+        <div class="footer-note">💡 语音由浏览器提供 · 推荐Chrome/Edge · 共400词持续更新</div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 400词实用词库 ====================
+            const wordBank = {
+                // 基础词 100个 —— 日常生活高频
+                basic: [
+                    { en: "apple", zh: "苹果", pos: "n." },
+                    { en: "book", zh: "书", pos: "n." }, { en: "cat", zh: "猫", pos: "n." },
+                    { en: "dog", zh: "狗", pos: "n." }, { en: "eat", zh: "吃", pos: "v." },
+                    { en: "fish", zh: "鱼", pos: "n." }, { en: "good", zh: "好的", pos: "adj." },
+                    { en: "happy", zh: "快乐的", pos: "adj." }, { en: "ice", zh: "冰", pos: "n." },
+                    { en: "juice", zh: "果汁", pos: "n." }, { en: "king", zh: "国王", pos: "n." },
+                    { en: "love", zh: "爱", pos: "n./v." }, { en: "mother", zh: "母亲", pos: "n." },
+                    { en: "night", zh: "夜晚", pos: "n." }, { en: "open", zh: "打开", pos: "v./adj." },
+                    { en: "play", zh: "玩", pos: "v." }, { en: "queen", zh: "女王", pos: "n." },
+                    { en: "rain", zh: "雨", pos: "n./v." }, { en: "sun", zh: "太阳", pos: "n." },
+                    { en: "tree", zh: "树", pos: "n." }, { en: "water", zh: "水", pos: "n." },
+                    { en: "big", zh: "大的", pos: "adj." }, { en: "small", zh: "小的", pos: "adj." },
+                    { en: "run", zh: "跑", pos: "v." }, { en: "walk", zh: "走", pos: "v." },
+                    { en: "talk", zh: "说话", pos: "v." }, { en: "listen", zh: "听", pos: "v." },
+                    { en: "read", zh: "阅读", pos: "v." }, { en: "write", zh: "写", pos: "v." },
+                    { en: "drink", zh: "喝", pos: "v." }, { en: "food", zh: "食物", pos: "n." },
+                    { en: "house", zh: "房子", pos: "n." }, { en: "car", zh: "汽车", pos: "n." },
+                    { en: "bus", zh: "公共汽车", pos: "n." }, { en: "train", zh: "火车", pos: "n." },
+                    { en: "cold", zh: "冷的", pos: "adj." }, { en: "hot", zh: "热的", pos: "adj." },
+                    { en: "new", zh: "新的", pos: "adj." }, { en: "old", zh: "老的", pos: "adj." },
+                    { en: "fast", zh: "快的", pos: "adj./adv." }, { en: "slow", zh: "慢的", pos: "adj." },
+                    { en: "man", zh: "男人", pos: "n." }, { en: "woman", zh: "女人", pos: "n." },
+                    { en: "child", zh: "孩子", pos: "n." }, { en: "friend", zh: "朋友", pos: "n." },
+                    { en: "family", zh: "家庭", pos: "n." }, { en: "school", zh: "学校", pos: "n." },
+                    { en: "teacher", zh: "老师", pos: "n." }, { en: "student", zh: "学生", pos: "n." },
+                    { en: "city", zh: "城市", pos: "n." }, { en: "country", zh: "国家", pos: "n." },
+                    { en: "world", zh: "世界", pos: "n." }, { en: "life", zh: "生活", pos: "n." },
+                    { en: "time", zh: "时间", pos: "n." }, { en: "day", zh: "天", pos: "n." },
+                    { en: "week", zh: "周", pos: "n." }, { en: "month", zh: "月", pos: "n." },
+                    { en: "year", zh: "年", pos: "n." }, { en: "morning", zh: "早晨", pos: "n." },
+                    { en: "evening", zh: "晚上", pos: "n." }, { en: "today", zh: "今天", pos: "n./adv." },
+                    { en: "tomorrow", zh: "明天", pos: "n./adv." }, { en: "yesterday", zh: "昨天", pos: "n./adv." },
+                    { en: "here", zh: "这里", pos: "adv." }, { en: "there", zh: "那里", pos: "adv." },
+                    { en: "come", zh: "来", pos: "v." }, { en: "go", zh: "去", pos: "v." },
+                    { en: "give", zh: "给", pos: "v." }, { en: "take", zh: "拿", pos: "v." },
+                    { en: "make", zh: "制作", pos: "v." }, { en: "know", zh: "知道", pos: "v." },
+                    { en: "think", zh: "思考", pos: "v." }, { en: "want", zh: "想要", pos: "v." },
+                    { en: "need", zh: "需要", pos: "v." }, { en: "like", zh: "喜欢", pos: "v./prep." },
+                    { en: "work", zh: "工作", pos: "n./v." }, { en: "home", zh: "家", pos: "n./adv." },
+                    { en: "money", zh: "钱", pos: "n." }, { en: "market", zh: "市场", pos: "n." },
+                    { en: "price", zh: "价格", pos: "n." }, { en: "number", zh: "数字", pos: "n." },
+                    { en: "question", zh: "问题", pos: "n." }, { en: "answer", zh: "答案", pos: "n./v." },
+                    { en: "begin", zh: "开始", pos: "v." }, { en: "finish", zh: "完成", pos: "v." },
+                    { en: "help", zh: "帮助", pos: "v./n." }, { en: "call", zh: "打电话", pos: "v./n." },
+                    { en: "meet", zh: "见面", pos: "v." }, { en: "buy", zh: "买", pos: "v." },
+                    { en: "sell", zh: "卖", pos: "v." }, { en: "send", zh: "发送", pos: "v." },
+                    { en: "bring", zh: "带来", pos: "v." }, { en: "leave", zh: "离开", pos: "v." },
+                    { en: "find", zh: "找到", pos: "v." }, { en: "lose", zh: "丢失", pos: "v." },
+                    { en: "put", zh: "放", pos: "v." }, { en: "sit", zh: "坐", pos: "v." },
+                    { en: "stand", zh: "站", pos: "v." }, { en: "sleep", zh: "睡觉", pos: "v./n." },
+                    { en: "wake", zh: "醒来", pos: "v." }
+                ],
+                // 四级 100个 —— 大学英语四级核心
+                cet4: [
+                    { en: "abandon", zh: "放弃", pos: "v." }, { en: "ability", zh: "能力", pos: "n." },
+                    { en: "abroad", zh: "在国外", pos: "adv." }, { en: "absence", zh: "缺席", pos: "n." },
+                    { en: "absolute", zh: "绝对的", pos: "adj." }, { en: "absorb", zh: "吸收", pos: "v." },
+                    { en: "abstract", zh: "抽象的", pos: "adj." }, { en: "abundant", zh: "丰富的", pos: "adj." },
+                    { en: "academic", zh: "学术的", pos: "adj." }, { en: "accelerate", zh: "加速", pos: "v." },
+                    { en: "access", zh: "进入；访问", pos: "n./v." }, { en: "accompany", zh: "陪伴", pos: "v." },
+                    { en: "accomplish", zh: "完成", pos: "v." }, { en: "accurate", zh: "精确的", pos: "adj." },
+                    { en: "achieve", zh: "达到", pos: "v." }, { en: "acknowledge", zh: "承认", pos: "v." },
+                    { en: "acquire", zh: "获得", pos: "v." }, { en: "adapt", zh: "适应", pos: "v." },
+                    { en: "adequate", zh: "足够的", pos: "adj." }, { en: "adjust", zh: "调整", pos: "v." },
+                    { en: "admire", zh: "钦佩", pos: "v." }, { en: "adopt", zh: "采用；收养", pos: "v." },
+                    { en: "advance", zh: "前进", pos: "n./v." }, { en: "affair", zh: "事务", pos: "n." },
+                    { en: "affect", zh: "影响", pos: "v." }, { en: "afford", zh: "负担得起", pos: "v." },
+                    { en: "aggressive", zh: "侵略的；好斗的", pos: "adj." }, { en: "agreement", zh: "协议", pos: "n." },
+                    { en: "aid", zh: "援助", pos: "n./v." }, { en: "aim", zh: "目标", pos: "n./v." },
+                    { en: "alarm", zh: "警报", pos: "n." }, { en: "alcohol", zh: "酒精", pos: "n." },
+                    { en: "alter", zh: "改变", pos: "v." }, { en: "amaze", zh: "使惊奇", pos: "v." },
+                    { en: "ambition", zh: "雄心", pos: "n." }, { en: "amount", zh: "数量", pos: "n." },
+                    { en: "amuse", zh: "逗乐", pos: "v." }, { en: "analyze", zh: "分析", pos: "v." },
+                    { en: "ancestor", zh: "祖先", pos: "n." }, { en: "angle", zh: "角度", pos: "n." },
+                    { en: "anniversary", zh: "周年纪念", pos: "n." }, { en: "announce", zh: "宣布", pos: "v." },
+                    { en: "annoy", zh: "使恼怒", pos: "v." }, { en: "annual", zh: "每年的", pos: "adj." },
+                    { en: "anxiety", zh: "焦虑", pos: "n." }, { en: "apart", zh: "分开地", pos: "adv." },
+                    { en: "apparent", zh: "明显的", pos: "adj." }, { en: "appeal", zh: "呼吁；吸引", pos: "v./n." },
+                    { en: "appetite", zh: "食欲", pos: "n." }, { en: "appliance", zh: "电器", pos: "n." },
+                    { en: "apply", zh: "申请；应用", pos: "v." }, { en: "appoint", zh: "任命", pos: "v." },
+                    { en: "approach", zh: "方法；接近", pos: "n./v." }, { en: "appropriate", zh: "适当的", pos: "adj." },
+                    { en: "approve", zh: "批准", pos: "v." }, { en: "arise", zh: "出现", pos: "v." },
+                    { en: "arrange", zh: "安排", pos: "v." }, { en: "arrest", zh: "逮捕", pos: "v./n." },
+                    { en: "artificial", zh: "人工的", pos: "adj." }, { en: "aspect", zh: "方面", pos: "n." },
+                    { en: "assemble", zh: "集合；组装", pos: "v." }, { en: "assess", zh: "评估", pos: "v." },
+                    { en: "assign", zh: "分配", pos: "v." }, { en: "assist", zh: "帮助", pos: "v." },
+                    { en: "associate", zh: "联系", pos: "v." }, { en: "assume", zh: "假定", pos: "v." },
+                    { en: "atmosphere", zh: "气氛；大气", pos: "n." }, { en: "attach", zh: "附上", pos: "v." },
+                    { en: "attempt", zh: "尝试", pos: "n./v." }, { en: "attend", zh: "参加", pos: "v." },
+                    { en: "attitude", zh: "态度", pos: "n." }, { en: "attract", zh: "吸引", pos: "v." },
+                    { en: "audience", zh: "观众", pos: "n." }, { en: "authority", zh: "权威", pos: "n." },
+                    { en: "available", zh: "可用的", pos: "adj." }, { en: "average", zh: "平均的", pos: "adj./n." },
+                    { en: "avoid", zh: "避免", pos: "v." }, { en: "award", zh: "奖品；授予", pos: "n./v." },
+                    { en: "aware", zh: "意识到的", pos: "adj." }, { en: "awful", zh: "糟糕的", pos: "adj." },
+                    { en: "balance", zh: "平衡", pos: "n./v." }, { en: "ban", zh: "禁止", pos: "v./n." },
+                    { en: "barrier", zh: "障碍", pos: "n." }, { en: "basis", zh: "基础", pos: "n." },
+                    { en: "battle", zh: "战斗", pos: "n./v." }, { en: "bear", zh: "忍受；熊", pos: "v./n." },
+                    { en: "beat", zh: "打；击败", pos: "v." }, { en: "behave", zh: "表现", pos: "v." },
+                    { en: "belong", zh: "属于", pos: "v." }, { en: "benefit", zh: "利益；受益", pos: "n./v." },
+                    { en: "bitter", zh: "苦的", pos: "adj." }, { en: "blame", zh: "责备", pos: "v./n." },
+                    { en: "blank", zh: "空白的", pos: "adj./n." }, { en: "blind", zh: "盲的", pos: "adj." },
+                    { en: "block", zh: "街区；阻塞", pos: "n./v." }, { en: "board", zh: "板；董事会", pos: "n." },
+                    { en: "border", zh: "边界", pos: "n." }, { en: "bother", zh: "打扰", pos: "v." },
+                    { en: "bound", zh: "必然的；跳跃", pos: "adj./v." }, { en: "brand", zh: "品牌", pos: "n." }
+                ],
+                // 六级 100个 —— 大学英语六级进阶
+                cet6: [
+                    { en: "adverse", zh: "不利的", pos: "adj." }, { en: "advocate", zh: "提倡", pos: "v./n." },
+                    { en: "aggregate", zh: "总计", pos: "v./n." }, { en: "allege", zh: "声称", pos: "v." },
+                    { en: "alleviate", zh: "减轻", pos: "v." }, { en: "ambiguous", zh: "模糊的", pos: "adj." },
+                    { en: "amend", zh: "修改", pos: "v." }, { en: "analogy", zh: "类比", pos: "n." },
+                    { en: "anonymous", zh: "匿名的", pos: "adj." }, { en: "apparatus", zh: "仪器", pos: "n." },
+                    { en: "applaud", zh: "鼓掌", pos: "v." }, { en: "articulate", zh: "清晰表达的", pos: "adj./v." },
+                    { en: "ascend", zh: "上升", pos: "v." }, { en: "ascribe", zh: "归因于", pos: "v." },
+                    { en: "assault", zh: "攻击", pos: "n./v." }, { en: "assert", zh: "断言", pos: "v." },
+                    { en: "baffle", zh: "使困惑", pos: "v." }, { en: "barren", zh: "贫瘠的", pos: "adj." },
+                    { en: "betray", zh: "背叛", pos: "v." }, { en: "bewilder", zh: "使迷惑", pos: "v." },
+                    { en: "bias", zh: "偏见", pos: "n." }, { en: "bleak", zh: "荒凉的", pos: "adj." },
+                    { en: "blunder", zh: "大错", pos: "n./v." }, { en: "boom", zh: "繁荣", pos: "n./v." },
+                    { en: "boycott", zh: "抵制", pos: "v./n." }, { en: "bribe", zh: "贿赂", pos: "v./n." },
+                    { en: "brisk", zh: "轻快的", pos: "adj." }, { en: "bruise", zh: "瘀伤", pos: "n./v." },
+                    { en: "brutal", zh: "残忍的", pos: "adj." }, { en: "budget", zh: "预算", pos: "n." },
+                    { en: "bureaucracy", zh: "官僚机构", pos: "n." }, { en: "cater", zh: "迎合", pos: "v." },
+                    { en: "caution", zh: "谨慎", pos: "n." }, { en: "cease", zh: "停止", pos: "v." },
+                    { en: "chronic", zh: "慢性的", pos: "adj." }, { en: "clash", zh: "冲突", pos: "n./v." },
+                    { en: "cling", zh: "抓紧", pos: "v." }, { en: "coincide", zh: "一致", pos: "v." },
+                    { en: "collaborate", zh: "合作", pos: "v." }, { en: "commence", zh: "开始", pos: "v." },
+                    { en: "commodity", zh: "商品", pos: "n." }, { en: "compensate", zh: "补偿", pos: "v." },
+                    { en: "compliment", zh: "赞美", pos: "n./v." }, { en: "comply", zh: "遵守", pos: "v." },
+                    { en: "conceive", zh: "构想", pos: "v." }, { en: "condemn", zh: "谴责", pos: "v." },
+                    { en: "confer", zh: "授予；商议", pos: "v." }, { en: "confine", zh: "限制", pos: "v." },
+                    { en: "conform", zh: "遵守", pos: "v." }, { en: "conscientious", zh: "尽责的", pos: "adj." },
+                    { en: "consolidate", zh: "巩固", pos: "v." }, { en: "conspicuous", zh: "显眼的", pos: "adj." },
+                    { en: "constrain", zh: "强迫", pos: "v." }, { en: "contend", zh: "竞争；主张", pos: "v." },
+                    { en: "contradict", zh: "矛盾", pos: "v." }, { en: "controversy", zh: "争论", pos: "n." },
+                    { en: "converge", zh: "汇聚", pos: "v." }, { en: "cordial", zh: "热情的", pos: "adj." },
+                    { en: "corrupt", zh: "腐败的", pos: "adj./v." }, { en: "counterpart", zh: "对应的人或物", pos: "n." },
+                    { en: "criterion", zh: "标准", pos: "n." }, { en: "crucial", zh: "关键的", pos: "adj." },
+                    { en: "cumulative", zh: "累积的", pos: "adj." }, { en: "curb", zh: "控制", pos: "v./n." },
+                    { en: "dazzle", zh: "使目眩", pos: "v." }, { en: "decay", zh: "腐烂", pos: "v./n." },
+                    { en: "deceive", zh: "欺骗", pos: "v." }, { en: "decent", zh: "体面的", pos: "adj." },
+                    { en: "decline", zh: "下降；拒绝", pos: "v./n." }, { en: "decree", zh: "法令", pos: "n." },
+                    { en: "dedicate", zh: "致力于", pos: "v." }, { en: "deem", zh: "认为", pos: "v." },
+                    { en: "deficiency", zh: "缺陷", pos: "n." }, { en: "defy", zh: "违抗", pos: "v." },
+                    { en: "degenerate", zh: "退化", pos: "v." }, { en: "degrade", zh: "降级", pos: "v." },
+                    { en: "deliberate", zh: "故意的", pos: "adj." }, { en: "delicate", zh: "精致的", pos: "adj." },
+                    { en: "demolish", zh: "拆除", pos: "v." }, { en: "denounce", zh: "谴责", pos: "v." },
+                    { en: "depict", zh: "描绘", pos: "v." }, { en: "deprive", zh: "剥夺", pos: "v." },
+                    { en: "descend", zh: "下降", pos: "v." }, { en: "designate", zh: "指定", pos: "v." },
+                    { en: "despise", zh: "鄙视", pos: "v." }, { en: "detach", zh: "分离", pos: "v." },
+                    { en: "deteriorate", zh: "恶化", pos: "v." }, { en: "deviate", zh: "偏离", pos: "v." },
+                    { en: "differentiate", zh: "区分", pos: "v." }, { en: "diffuse", zh: "扩散", pos: "v." },
+                    { en: "dilemma", zh: "困境", pos: "n." }, { en: "dilute", zh: "稀释", pos: "v." },
+                    { en: "diminish", zh: "减少", pos: "v." }, { en: "discern", zh: "辨别", pos: "v." },
+                    { en: "disclose", zh: "揭露", pos: "v." }, { en: "discount", zh: "折扣", pos: "n./v." },
+                    { en: "discrepancy", zh: "差异", pos: "n." }, { en: "discrete", zh: "离散的", pos: "adj." },
+                    { en: "dismay", zh: "沮丧", pos: "n./v." }, { en: "dispatch", zh: "派遣", pos: "v." }
+                ],
+                // 雅思 100个 —— 雅思高频词汇
+                ielts: [
+                    { en: "accommodation", zh: "住宿", pos: "n." }, { en: "accompany", zh: "陪伴", pos: "v." },
+                    { en: "accomplish", zh: "完成", pos: "v." }, { en: "accumulate", zh: "积累", pos: "v." },
+                    { en: "acquaintance", zh: "熟人", pos: "n." }, { en: "acquire", zh: "获得", pos: "v." },
+                    { en: "adjacent", zh: "邻近的", pos: "adj." }, { en: "adolescent", zh: "青少年", pos: "n." },
+                    { en: "adverse", zh: "不利的", pos: "adj." }, { en: "aesthetic", zh: "美学的", pos: "adj." },
+                    { en: "affection", zh: "喜爱", pos: "n." }, { en: "aggregate", zh: "总计", pos: "n./v." },
+                    { en: "aggression", zh: "侵略", pos: "n." }, { en: "alleviate", zh: "减轻", pos: "v." },
+                    { en: "allocate", zh: "分配", pos: "v." }, { en: "alternative", zh: "替代的", pos: "adj./n." },
+                    { en: "ambiguous", zh: "含糊的", pos: "adj." }, { en: "amend", zh: "修正", pos: "v." },
+                    { en: "analogy", zh: "类比", pos: "n." }, { en: "analysis", zh: "分析", pos: "n." },
+                    { en: "anecdote", zh: "轶事", pos: "n." }, { en: "anonymous", zh: "匿名的", pos: "adj." },
+                    { en: "anticipate", zh: "预期", pos: "v." }, { en: "apparent", zh: "明显的", pos: "adj." },
+                    { en: "append", zh: "附加", pos: "v." }, { en: "appreciate", zh: "感激；欣赏", pos: "v." },
+                    { en: "approach", zh: "方法；接近", pos: "n./v." }, { en: "appropriate", zh: "适当的", pos: "adj." },
+                    { en: "approximate", zh: "大约的", pos: "adj." }, { en: "arbitrary", zh: "任意的", pos: "adj." },
+                    { en: "aspect", zh: "方面", pos: "n." }, { en: "assemble", zh: "集合；组装", pos: "v." },
+                    { en: "assert", zh: "断言", pos: "v." }, { en: "assess", zh: "评估", pos: "v." },
+                    { en: "assign", zh: "分配", pos: "v." }, { en: "assist", zh: "帮助", pos: "v." },
+                    { en: "associate", zh: "联系", pos: "v." }, { en: "assume", zh: "假定", pos: "v." },
+                    { en: "attain", zh: "达到", pos: "v." }, { en: "attribute", zh: "属性；归因于", pos: "n./v." },
+                    { en: "audit", zh: "审计", pos: "n./v." }, { en: "authentic", zh: "真实的", pos: "adj." },
+                    { en: "autonomy", zh: "自主", pos: "n." }, { en: "barrier", zh: "障碍", pos: "n." },
+                    { en: "benchmark", zh: "基准", pos: "n." }, { en: "bias", zh: "偏见", pos: "n." },
+                    { en: "boom", zh: "繁荣", pos: "n./v." }, { en: "breach", zh: "违反", pos: "n./v." },
+                    { en: "bulk", zh: "大量", pos: "n." }, { en: "bureaucracy", zh: "官僚机构", pos: "n." },
+                    { en: "capacity", zh: "能力；容量", pos: "n." }, { en: "category", zh: "类别", pos: "n." },
+                    { en: "cease", zh: "停止", pos: "v." }, { en: "challenge", zh: "挑战", pos: "n./v." },
+                    { en: "chronic", zh: "慢性的", pos: "adj." }, { en: "circumstance", zh: "环境", pos: "n." },
+                    { en: "civil", zh: "公民的；民事的", pos: "adj." }, { en: "clarity", zh: "清晰", pos: "n." },
+                    { en: "colleague", zh: "同事", pos: "n." }, { en: "commence", zh: "开始", pos: "v." },
+                    { en: "commission", zh: "委员会；佣金", pos: "n." }, { en: "commitment", zh: "承诺", pos: "n." },
+                    { en: "commodity", zh: "商品", pos: "n." }, { en: "compensate", zh: "补偿", pos: "v." },
+                    { en: "competence", zh: "能力", pos: "n." }, { en: "complement", zh: "补充", pos: "n./v." },
+                    { en: "complex", zh: "复杂的", pos: "adj." }, { en: "component", zh: "组成部分", pos: "n." },
+                    { en: "comprehensive", zh: "全面的", pos: "adj." }, { en: "conceive", zh: "构想", pos: "v." },
+                    { en: "concept", zh: "概念", pos: "n." }, { en: "conclude", zh: "得出结论", pos: "v." },
+                    { en: "conduct", zh: "进行；行为", pos: "v./n." }, { en: "conference", zh: "会议", pos: "n." },
+                    { en: "confine", zh: "限制", pos: "v." }, { en: "confirm", zh: "确认", pos: "v." },
+                    { en: "conflict", zh: "冲突", pos: "n./v." }, { en: "conform", zh: "遵守", pos: "v." },
+                    { en: "consensus", zh: "共识", pos: "n." }, { en: "consequence", zh: "后果", pos: "n." },
+                    { en: "conservation", zh: "保护", pos: "n." }, { en: "considerable", zh: "相当大的", pos: "adj." },
+                    { en: "consistent", zh: "一致的", pos: "adj." }, { en: "constant", zh: "持续的", pos: "adj." },
+                    { en: "constitute", zh: "构成", pos: "v." }, { en: "constrain", zh: "强迫", pos: "v." },
+                    { en: "construct", zh: "建造", pos: "v." }, { en: "consult", zh: "咨询", pos: "v." },
+                    { en: "consume", zh: "消费", pos: "v." }, { en: "contact", zh: "接触；联系", pos: "n./v." },
+                    { en: "contemporary", zh: "当代的", pos: "adj." }, { en: "context", zh: "上下文；背景", pos: "n." },
+                    { en: "contract", zh: "合同；收缩", pos: "n./v." }, { en: "contradict", zh: "矛盾", pos: "v." },
+                    { en: "contribute", zh: "贡献", pos: "v." }, { en: "controversy", zh: "争论", pos: "n." },
+                    { en: "convenient", zh: "方便的", pos: "adj." }, { en: "convention", zh: "惯例；大会", pos: "n." },
+                    { en: "convince", zh: "使信服", pos: "v." }, { en: "cooperate", zh: "合作", pos: "v." },
+                    { en: "coordinate", zh: "协调", pos: "v." }, { en: "core", zh: "核心", pos: "n." },
+                    { en: "corporate", zh: "公司的", pos: "adj." }, { en: "correspond", zh: "对应；通信", pos: "v." }
+                ]
+            };
+
+            // ==================== 状态管理 ====================
+            const state = {
+                currentCategory: 'basic',
+                wordList: [],
+                currentIndex: 0,
+                started: false,
+                speechFailed: false
+            };
+
+            const wordCard = document.getElementById('wordCard');
+            const wordEnEl = document.getElementById('wordEn');
+            const wordPosEl = document.getElementById('wordPos');
+            const wordZhEl = document.getElementById('wordZh');
+            const wordPhoneticEl = document.getElementById('wordPhonetic');
+            const progressText = document.getElementById('progressText');
+            const hintMessage = document.getElementById('hintMessage');
+            const hintBox = document.getElementById('hintBox');
+            const volumeWarning = document.getElementById('volumeWarning');
+            const categoryTabs = document.getElementById('categoryTabs');
+
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function resetWordList(category) {
+                const list = wordBank[category] ? [...wordBank[category]] : [];
+                state.wordList = shuffleArray(list);
+                state.currentIndex = 0;
+            }
+
+            // ==================== 语音朗读 ====================
+            function speakWord(wordText) {
+                if (!window.speechSynthesis) {
+                    console.warn('浏览器不支持语音合成');
+                    showVolumeWarning();
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(wordText);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                utterance.onerror = function(event) {
+                    console.error('语音合成错误:', event);
+                    state.speechFailed = true;
+                    showVolumeWarning();
+                };
+                utterance.onend = function() {
+                    if (state.speechFailed) {
+                        state.speechFailed = false;
+                        hideVolumeWarning();
+                    }
+                };
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.length > 0) {
+                    const enVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+                    utterance.voice = enVoice;
+                }
+                window.speechSynthesis.speak(utterance);
+            }
+
+            function showVolumeWarning() { volumeWarning.style.display = 'flex'; }
+
+            function hideVolumeWarning() { volumeWarning.style.display = 'none'; }
+
+            // ==================== UI更新 ====================
+            function renderWord() {
+                const word = state.wordList[state.currentIndex];
+                if (!word) return;
+                wordCard.style.animation = 'none';
+                wordCard.offsetHeight;
+                wordCard.style.animation = 'fadeSlideIn 0.35s ease';
+                wordEnEl.textContent = word.en;
+                wordPosEl.textContent = word.pos;
+                wordZhEl.textContent = word.zh;
+                if (word.phonetic) {
+                    wordPhoneticEl.textContent = word.phonetic;
+                    wordPhoneticEl.style.display = 'block';
+                } else {
+                    wordPhoneticEl.style.display = 'none';
+                }
+                const total = state.wordList.length;
+                const current = state.currentIndex + 1;
+                progressText.textContent = `${current} / ${total}`;
+                if (!state.started) {
+                    hintMessage.textContent = '点击卡片或按空格开始';
+                    hintBox.style.background = '#fff8e1';
+                } else {
+                    hintMessage.textContent = '按空格/点击跳下一个';
+                    hintBox.style.background = 'rgba(255,255,255,0.7)';
+                }
+            }
+
+            function speakCurrent() {
+                const word = state.wordList[state.currentIndex];
+                if (word) speakWord(word.en);
+            }
+
+            function goNextWord() {
+                if (!state.started) {
+                    state.started = true;
+                    speakCurrent();
+                    renderWord();
+                    return;
+                }
+                const len = state.wordList.length;
+                if (len === 0) return;
+                let nextIndex = state.currentIndex + 1;
+                if (nextIndex >= len) {
+                    state.wordList = shuffleArray([...state.wordList]);
+                    nextIndex = 0;
+                }
+                state.currentIndex = nextIndex;
+                renderWord();
+                speakCurrent();
+            }
+
+            function switchCategory(category) {
+                if (state.currentCategory === category) return;
+                state.currentCategory = category;
+                resetWordList(category);
+                state.started = false;
+                if (window.speechSynthesis) window.speechSynthesis.cancel();
+                hideVolumeWarning();
+                renderWord();
+                document.querySelectorAll('.cat-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.cat === category);
+                });
+            }
+
+            // ==================== 事件绑定 ====================
+            function handleInteraction(e) {
+                if (e.target.closest('button')) return;
+                e.preventDefault();
+                goNextWord();
+            }
+
+            function handleKeyDown(e) {
+                if (e.code === 'Space' || e.key === ' ' || e.keyCode === 32) {
+                    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+                    e.preventDefault();
+                    goNextWord();
+                }
+            }
+
+            function init() {
+                resetWordList('basic');
+                renderWord();
+                wordCard.addEventListener('click', handleInteraction);
+                document.addEventListener('keydown', handleKeyDown);
+                categoryTabs.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.cat-btn');
+                    if (!btn) return;
+                    const cat = btn.dataset.cat;
+                    if (cat) switchCategory(cat);
+                });
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.getVoices();
+                    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                        window.speechSynthesis.onvoiceschanged = () => {
+                            window.speechSynthesis.getVoices();
+                        };
+                    }
+                }
+                document.body.addEventListener('click', function activateAudio() {
+                    if (!state.started && window.speechSynthesis) {
+                        const testUtter = new SpeechSynthesisUtterance('');
+                        testUtter.volume = 0;
+                        window.speechSynthesis.speak(testUtter);
+                    }
+                }, { once: true });
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
